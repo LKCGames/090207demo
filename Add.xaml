@@ -1,0 +1,37 @@
+﻿<Window x:Class="Shoe.Add"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Shoe"
+        mc:Ignorable="d"
+        Title="Добавление и изменение продукции" Height="576" Width="303" Icon="/Service/Icon.JPG" ResizeMode="CanMinimize">
+    <Grid>
+        <ComboBox x:Name="cmbType" HorizontalAlignment="Left" Margin="10,37,0,0" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <ComboBox x:Name="cmbCategory" HorizontalAlignment="Left" Margin="10,90,0,0" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <TextBox x:Name="txtDescription" HorizontalAlignment="Left" Margin="10,150,0,0" VerticalAlignment="Top" Width="120" MaxLength="255" HorizontalScrollBarVisibility="Auto" FontFamily="Times New Roman"/>
+        <ComboBox x:Name="cmbManufacturer" HorizontalAlignment="Left" Margin="10,201,0,0" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <ComboBox x:Name="cmbSupplier" HorizontalAlignment="Left" Margin="10,250,0,0" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <TextBox x:Name="txtPrice" HorizontalAlignment="Left" Margin="10,300,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <ComboBox x:Name="cmbUnit" HorizontalAlignment="Left" Margin="10,350,0,0" VerticalAlignment="Top" Width="120" BorderBrush="#FFACACAC" FontFamily="Times New Roman" Background="White"/>
+        <TextBox x:Name="txtAmount" HorizontalAlignment="Left" Margin="10,400,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <TextBox x:Name="txtDiscount" HorizontalAlignment="Left" Margin="10,450,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <Button x:Name="btnBack" Content="Назад" HorizontalAlignment="Left" Margin="10,519,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.248,0.089" Width="60" Click="btnBack_Click" Background="White" FontFamily="Times New Roman"/>
+        <Button x:Name="btnConfirm" Content="Добавить" HorizontalAlignment="Left" Margin="206,519,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.248,0.089" Width="60" Click="btnConfirm_Click" Background="White" FontFamily="Times New Roman"/>
+        <Label Content="Тип" HorizontalAlignment="Left" Margin="10,11,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Категория" HorizontalAlignment="Left" Margin="10,64,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Описание" HorizontalAlignment="Left" Margin="10,124,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Производитель" HorizontalAlignment="Left" Margin="10,175,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Поставщик" HorizontalAlignment="Left" Margin="10,224,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Цена" HorizontalAlignment="Left" Margin="10,274,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Единица измерения" HorizontalAlignment="Left" Margin="10,324,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Количество на складе" HorizontalAlignment="Left" Margin="10,374,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Скидка" HorizontalAlignment="Left" Margin="10,424,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Image x:Name="imgProduct" HorizontalAlignment="Left" Height="100" Margin="179,37,0,0" VerticalAlignment="Top" Width="100"/>
+        <Button x:Name="btnAddImage" Content="Добавить картинку" HorizontalAlignment="Left" Margin="179,150,0,0" VerticalAlignment="Top" Width="101" Click="btnAddImage_Click" Background="White" FontFamily="Times New Roman"/>
+        <Button x:Name="btnDeleteImage" Content="Удалить картинку" HorizontalAlignment="Left" Margin="179,175,0,0" VerticalAlignment="Top" Width="101" Click="btnDeleteImage_Click" Background="White" FontFamily="Times New Roman"/>
+        <Button x:Name="btnDelete" Content="Удалить" HorizontalAlignment="Left" Margin="109,519,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.248,0.089" Width="60" Click="btnDelete_Click" Background="White" FontFamily="Times New Roman"/>
+
+
+    </Grid>
+</Window>

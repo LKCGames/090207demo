@@ -1,0 +1,18 @@
+﻿<Window x:Class="Shoe.Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Shoe"
+        mc:Ignorable="d"
+        Title="Вход" Height="300" Width="450" Icon="">
+    <Grid>
+        <TextBox x:Name="txtBoxLogin" HorizontalAlignment="Left" Margin="10,44,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <TextBox x:Name="txtBoxPassword" HorizontalAlignment="Left" Margin="10,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" FontFamily="Times New Roman"/>
+        <Label Content="Логин" HorizontalAlignment="Left" Margin="10,18,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Label Content="Пароль" HorizontalAlignment="Left" Margin="10,75,0,0" VerticalAlignment="Top" FontFamily="Times New Roman"/>
+        <Button Content="Войти как гость" HorizontalAlignment="Left" Margin="10,213,0,0" VerticalAlignment="Top" Height="42" Width="101" Background="White" Click="Button_Click_1"/>
+        <Button Content="Войти" HorizontalAlignment="Left" Margin="326,213,0,0" VerticalAlignment="Top" Height="42" Width="101" Background="White" Click="Button_Click" FontFamily="Times New Roman"/>
+
+    </Grid>
+</Window>

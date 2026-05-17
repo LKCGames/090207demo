@@ -1,0 +1,76 @@
+﻿<Window x:Class="Shoe.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="clr-namespace:Shoe.Converters"
+        xmlns:local="clr-namespace:Shoe"
+        mc:Ignorable="d"
+        Title="Товары" Height="800" Width="1600" Icon="" ResizeMode="NoResize">
+    <Window.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="0*"/>
+        </Grid.RowDefinitions>
+        <DataGrid x:Name="DataProductGrid" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,68,0,-68" FontFamily="Times New Roman" AutoGenerateColumns="False" CanUserReorderColumns="False" IsReadOnly="True" Grid.RowSpan="2" MouseDoubleClick="DataProductGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Фото" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding ProductImage}" Width="60" Height="60" Stretch="Uniform"></Image>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Наименование" Width="100" Binding="{Binding Name}" CanUserSort="False"/>
+
+                <DataGridTextColumn Header="Категория" Width="100" Binding="{Binding Category}" CanUserSort="False"/>
+
+                <DataGridTextColumn Header="Измерение" Width="70" Binding="{Binding Unit}" CanUserSort="False"/>
+
+                <DataGridTextColumn Header="Поставщик" Width="100" Binding="{Binding Supplier}" CanUserSort="False"/>
+
+                <DataGridTextColumn Header="Производитель" Width="100" Binding="{Binding Manufacturer}" CanUserSort="False"/>
+
+                <DataGridTemplateColumn Header="Цена" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Foreground="Red" TextDecorations="Strikethrough" Margin="0,0,5,0"/>
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:F2}}" Foreground="Black" FontWeight="Bold"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Foreground="Black" Visibility="{Binding HasDiscount, Converter={StaticResource InverseBoolToVisibility}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Количество" Width="100" Binding="{Binding Amount}" CanUserSort="True"/>
+
+                <DataGridTextColumn Header="Описание" Width="600" Binding="{Binding Description}" CanUserSort="False"/>
+
+            </DataGrid.Columns>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background" Value="{Binding BackGroundColor}"/>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+        <Image HorizontalAlignment="Left" Height="67" VerticalAlignment="Top" Width="67" Source="" Stretch="Fill"/>
+        <Label x:Name="lblFullName" Content="Label" HorizontalAlignment="Left" Margin="1380,0,0,0" VerticalAlignment="Top" Width="210" Height="26" FontFamily="Times New Roman"/>
+        <Label x:Name="lblRole" Content="Label" HorizontalAlignment="Left" Margin="1380,31,0,0" VerticalAlignment="Top" Width="210" Height="26" FontFamily="Times New Roman"/>
+        <ComboBox x:Name="cmbSortSupplier" HorizontalAlignment="Left" Margin="175,23,0,0" VerticalAlignment="Top" Width="120" Cursor="Arrow" SelectionChanged="cmbSortSupplier_SelectionChanged" Height="22" FontFamily="Times New Roman"/>
+        <TextBox x:Name="txtSearch" HorizontalAlignment="Left" Margin="383,27,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="769" TextChanged="txtSearch_TextChanged" Height="18" FontFamily="Times New Roman"/>
+        <Button x:Name="btnLogOut" Content="Выйти" HorizontalAlignment="Left" Margin="1243,36,0,0" VerticalAlignment="Top" Width="95" Click="btnLogOut_Click" Height="20" FontFamily="Times New Roman" Background="White"/>
+        <Button x:Name="btnAdd" Content="Добавить новый" HorizontalAlignment="Left" Margin="1243,13,0,0" VerticalAlignment="Top" Width="95" Click="btnAdd_Click" Height="20" FontFamily="Times New Roman" Background="White"/>
+
+    </Grid>
+</Window>
